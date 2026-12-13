@@ -1,7 +1,24 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<script defer id="tp-privacy-script" src="/assets/privacy-controls.js?v=consent-v1"></script>
+<meta charset="utf-8">
+<!-- trpuzzle-consent-start -->
+<script>
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+window.gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: 'denied', functionality_storage: 'denied',
+  personalization_storage: 'denied', security_storage: 'granted'
+});
+window.gtag('set', 'ads_data_redaction', true);
+window.gtag('set', 'url_passthrough', false);
+</script>
+<script src="/assets/consent-state.js?v=20261213"></script>
+<script src="/assets/consent-config.js?v=20261213"></script>
+<link rel="stylesheet" href="/assets/consent.css?v=20261213">
+<script defer id="tp-privacy-script" src="/assets/privacy-controls.js?v=20261213"></script>
+<!-- trpuzzle-consent-end -->
 <meta name="google-adsense-account" content="ca-pub-7993571496408496">
 
 <script src="/assets/game-remote.js?v=20261008"></script>
@@ -27,7 +44,7 @@
 </script>
 <!-- game-security-end -->
 
-<meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Harf500 - TrPuzzle</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -946,6 +963,12 @@ select {
 #perde-takvim .karsilama-mod-not { margin-left: auto; margin-right: auto; }
 
 /* ------------------------------------------------------------ Duyarlılık */
+
+/* Masaüstünde tahta + klavye tek ekrana sığsın: tahta (8x8 kare) genişliği
+   görünür yükseklikten üst bar ve klavye payı düşülerek sınırlanır. */
+@media (min-width: 421px) {
+  .tahta { max-width: max(300px, calc(100vh - 340px)); max-width: max(300px, calc(100dvh - 340px)); }
+}
 
 @media (max-width: 420px) {
   .uygulama { padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 7px; }
